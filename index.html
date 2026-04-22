@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Frotas | SESI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div style="font-size: 0.8rem;">GESTÃO DE FROTAS v1.1</div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Gestão de Frotas: <br>Cresce a eficiência, cresce quem faz!</h1>
+        <p>Portal oficial de agendamento do Sesi Paraná.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="content-card">
+        
+        <section id="view-plates">
+            <h2 style="color: var(--sesi-blue); margin-top: 0;">Veículos Disponíveis</h2>
+            <div class="plate-grid">
+                <div class="plate-card" onclick="selectPlate('SEE-4E71')">SEE-4E71</div>
+                <div class="plate-card" onclick="selectPlate('SEO-4H74')">SEO-4H74</div>
+                <div class="plate-card" onclick="selectPlate('SEE-4E62')">SEE-4E62</div>
+                <div class="plate-card" onclick="selectPlate('SEO-4I83')">SEO-4I83</div>
+            </div>
+        </section>
+
+        <section id="view-calendar" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <button class="btn btn-ghost" onclick="showPlates()">← Voltar</button>
+                <h2 id="calendar-title" style="color: var(--sesi-blue); margin: 0;">Veículo: ---</h2>
+                <div class="nav-calendar">
+                    <button class="btn btn-ghost" onclick="changeMonth(-1)">◀</button>
+                    <span id="calendar-month-year" style="font-weight: bold; min-width: 130px; text-align: center;"></span>
+                    <button class="btn btn-ghost" onclick="changeMonth(1)">▶</button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendar-days"></div>
+        </section>
+
+        <section id="view-form" class="hidden">
+            <h2 style="color: var(--sesi-blue);">Agendamento: <span id="selected-date-display"></span></h2>
+            <form id="schedule-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="nome" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Horário Início</label>
+                    <input type="time" id="hora_inicio" class="form-input" value="08:00">
+                </div>
+                <div class="form-group">
+                    <label>Horário Término</label>
+                    <input type="time" id="hora_fim" class="form-input" value="13:00">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Destino / Finalidade</label>
+                    <input type="text" id="destino" class="form-input">
+                </div>
+                
+                <div style="grid-column: span 2; display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn btn-ghost" onclick="showCalendar()">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="confirmSchedule()">Confirmar</button>
+                </div>
+            </form>
+        </section>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
